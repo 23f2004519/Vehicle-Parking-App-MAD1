@@ -2,6 +2,7 @@ from flask_sqlalchemy import SQLAlchemy
 import enum 
 from sqlalchemy import Column, Integer, String, ForeignKey, Float, DateTime, Enum 
 import datetime
+from flask_login import UserMixin
 
        ## Initialize SQLAlchemy ##
 
@@ -13,7 +14,7 @@ class SpotStatus(enum.Enum):
     UNAVAILABLE = "A"
 
 # User MOdel 
-class User(db.Model):
+class User(db.Model, UserMixin):
     __tablename__ = 'users'
     id = db.Column(Integer, primary_key=True)
     username = db.Column(String, unique=True, nullable=False)
@@ -22,10 +23,11 @@ class User(db.Model):
     address = db.Column(String)
     state = db.Column(String)
     city = db.Column(String)
-    role = db.Column(String,nullable=False, default = 'user')  # 'user' or 'admin'
-
+    role = db.Column(String,nullable=False, default = 'user')
     reservations = db.relationship('Reservation', back_populates='user')
 
+    def __repr__(self):
+        return f"<User {self.id} | {self.username} | {self.email}>"
 
 # parking Lot Model
 class ParkingLot(db.Model):
