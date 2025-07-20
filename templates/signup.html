@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f4f4;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .register-container {
+            background-color: #fff;
+            padding: 35px 40px;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            margin-bottom: 20px;
+            border-radius: 6px;
+            height: 42px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .error {
+            color: red;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        img.signup-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .signup-img {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center align-items-center">
+        <!-- Left Image -->
+        <div class="col-md-5">
+            <img src="{{ url_for('static', filename='img/image.png') }}" alt="Signup Illustration" class="signup-img">
+        </div>
+
+        <!-- Right Form -->
+        <div class="col-md-7">
+            <div class="register-container">
+                <h2>User Registration</h2>
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form action="/signup" method="POST" onsubmit="return validatePasswords()">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>First Name</label>
+                            <input type="text" name="first_name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Last Name</label>
+                            <input type="text" name="last_name" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Address</label>
+                            <input type="text" name="address" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>Password</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Confirm Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" class="form-control" required>
+                            <div id="passwordError" class="error">Passwords do not match</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>State</label>
+                            <select name="state" id="state" class="form-control" onchange="loadCities()" required>
+                                <option value="">Select State</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Bihar">Bihar</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label>City</label>
+                            <select name="city" id="city" class="form-control" required>
+                                <option value="">Select City</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit mt-3">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Script -->
+<script>
+    const cityMap = {
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi"],
+        "Maharashtra": ["Mumbai", "Pune", "Nagpur"],
+        "Delhi": ["New Delhi", "Gurgaon", "Noida"],
+        "Bihar": ["Patna", "Gaya", "Muzaffarpur"],
+        "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur"]
+    };
+
+    function loadCities() {
+        const state = document.getElementById("state").value;
+        const citySelect = document.getElementById("city");
+        citySelect.innerHTML = '<option value="">Select City</option>';
+        if (cityMap[state]) {
+            cityMap[state].forEach(city => {
+                const option = document.createElement("option");
+                option.value = city;
+                option.text = city;
+                citySelect.appendChild(option);
+            });
+        }
+    }
+
+    function validatePasswords() {
+        const pass = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm_password").value;
+        const error = document.getElementById("passwordError");
+        if (pass !== confirm) {
+            error.style.display = "block";
+            return false;
+        }
+        error.style.display = "none";
+        return true;
+    }
+</script>
+
+</body>
+</html>
