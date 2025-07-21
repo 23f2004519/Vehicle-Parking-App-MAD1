@@ -1,9 +1,11 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from dotenv import load_dotenv 
-import os
+from datetime import datetime
+from sqlalchemy import or_
+import os 
 
-from models import db, User, init_db, ParkingLot, ParkingSpot, SpotStatus
+from models import db, User, init_db, ParkingLot, ParkingSpot, SpotStatus, Reservation
 
 load_dotenv()
 
@@ -85,19 +87,121 @@ def login():
     
     return render_template('login.html')
 
-@app.route('/admin_dashboard')
-def admin_dashboard():
-    return render_template('admin_dashboard.html')
-
 @app.route('/user_dashboard')
+@login_required
 def user_dashboard():
-    return render_template('user_dashboard.html', user=current_user)
+    query = request.args.get('query', '')
+
+    # Fetch user's reservation history
+    history = (
+        db.session.query(Reservation)
+        .join(ParkingSpot)
+        .join(ParkingLot)
+        .filter(Reservation.user_id == current_user.id)
+        .order_by(Reservation.parking_timestamp.desc())
+        .all()
+    )
+
+    # Fetch available lots matching query (or all)
+    if query:
+        lots = (
+            db.session.query(ParkingLot)
+            .filter(
+                or_(
+                    ParkingLot.prime_location_name.ilike(f"%{query}%"),
+                    ParkingLot.address.ilike(f"%{query}%"),
+                    ParkingLot.pin_code.ilike(f"%{query}%")
+                )
+            )
+            .all()
+        )
+    else:
+        lots = ParkingLot.query.all()
+
+    # Count available spots for each lot
+    for lot in lots:
+        lot.available_spots = ParkingSpot.query.filter_by(lot_id=lot.id, status=SpotStatus.AVAILABLE).count()
+
+    return render_template(
+        'user_dashboard.html',
+        user=current_user,
+        history=history,
+        lots=lots,
+        query=query
+    )
+
+@app.route('/user_summary')
+@login_required
+def user_summary():
+    return render_template('user_summary.html', user=current_user)
+ 
+
+
+@app.route('/edit_profile', methods=['GET', 'POST'])
+@login_required
+def edit_profile():
+    if request.method == 'POST':
+        current_user.address = request.form['address']
+        current_user.city = request.form['city']
+        current_user.state = request.form['state']
+        db.session.commit()
+        flash("Profile updated.", "success")
+        return redirect(url_for('user_dashboard'))
+    
+    return render_template('edit_profile.html', user=current_user)
+
+@app.route('/search_parking')
+@login_required
+def search_parking():
+    return redirect(url_for('user_dashboard', query=request.args.get('query')))
+
+@app.route('/reserve_spot_form/<int:lot_id>')
+@login_required
+def reserve_spot_form(lot_id):
+    lot = ParkingLot.query.get_or_404(lot_id)
+    # Find first available spot
+    spot = ParkingSpot.query.filter_by(lot_id=lot.id, status=SpotStatus.AVAILABLE).first()
+    if not spot:
+        flash("No available spot in this lot!", "warning")
+        return redirect(url_for('user_dashboard'))
+
+    # Create reservation
+    new_reservation = Reservation(
+        spot_id=spot.id,
+        user_id=current_user.id,
+        parking_cost=lot.price,
+        vehicle_number="XX-00-XX-0000"  # Dummy vehicle number
+    )
+    spot.status = SpotStatus.UNAVAILABLE
+    db.session.add(new_reservation)
+    db.session.commit()
+
+    flash("Spot reserved!", "success")
+    return redirect(url_for('user_dashboard'))
+
+@app.route('/release/<int:spot_id>')
+@login_required
+def release_spot_form(spot_id):
+    reservation = Reservation.query.filter_by(spot_id=spot_id, user_id=current_user.id).order_by(Reservation.parking_timestamp.desc()).first()
+    if reservation and not reservation.leaving_timestamp:
+        reservation.leaving_timestamp = datetime.utcnow()
+        spot = ParkingSpot.query.get(spot_id)
+        spot.status = SpotStatus.AVAILABLE
+        db.session.commit()
+        flash("Spot Released!", "success")
+    return redirect(url_for('user_dashboard'))
+
 
 @app.route('/logout')
 @login_required
 def logout():
     logout_user()
     return redirect(url_for('home'))
+
+@app.route('/admin_dashboard')
+def admin_dashboard():
+    return render_template('admin_dashboard.html')
+
 
 @app.route('/admin/lots')
 def admin_lots():
