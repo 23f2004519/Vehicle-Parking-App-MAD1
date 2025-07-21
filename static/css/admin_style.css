@@ -1,0 +1,70 @@
+body {
+    background-color: #f0f8ff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.admin-navbar {
+    background-color: #222;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+}
+
+.admin-navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.admin-navbar a:hover {
+    text-decoration: underline;
+}
+
+.dashboard-container {
+    padding: 40px 60px;
+}
+
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+
+
+.edit-lot-form {
+    background-color: #fefefe;
+    border-left: 5px solid #0d6efd;
+    transition: all 0.3s ease;
+}
+
+.edit-lot-form h2 {
+    letter-spacing: 1px;
+}
+
+.edit-lot-form input[type="text"],
+.edit-lot-form input[type="number"] {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+}
+
+.edit-lot-form button,
+.edit-lot-form a.btn {
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+

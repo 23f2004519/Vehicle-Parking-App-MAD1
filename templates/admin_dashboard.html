@@ -1,2 +1,49 @@
-<h2>Welcome Admin, {{ user.username }}</h2>
-<a href="{{ url_for('logout') }}">Logout</a>
+{% extends 'admin_base.html' %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5 class="card-title">Manage Parking Lots</h5>
+                <p class="card-text">Add, update, or delete parking lots.</p>
+                <a href="/admin/lots" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5 class="card-title">View Parking Spots</h5>
+                <p class="card-text">See spot status and occupancy info.</p>
+                <a href="/admin/spots" class="btn btn-primary">View</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5 class="card-title">Registered Users</h5>
+                <p class="card-text">Check all user accounts and their details.</p>
+                <a href="/admin/users" class="btn btn-primary">Users</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5 class="card-title">Search Parking Lots</h5>
+                <p class="card-text">Filter lots based on location or pin.</p>
+                <a href="/admin/search" class="btn btn-primary">Search</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h5 class="card-title">Graphical Summary</h5>
+                <p class="card-text">View occupancy and lot analytics.</p>
+                <a href="/admin/summary" class="btn btn-primary">Summary</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+<div class="container mt-4">
+    
+    <!-- Add New Parking Lot Section -->
+     
+    <div class="p-4 shadow rounded bg-white mb-5" style="max-width: 1000px; margin: auto;">
+        <h3 class="text-primary mb-4">Add New Parking Lot</h3>
+        <form method="POST" action="{{ url_for('add_parking_lot') }}" class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Prime Location Name</label>
+                <input type="text" class="form-control shadow-sm" name="prime_location_name" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Price (₹)</label>
+                <input type="text" class="form-control shadow-sm" name="price" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control shadow-sm" name="address" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Pin Code</label>
+                <input type="text" class="form-control shadow-sm" name="pin_code" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Max Number of Spots</label>
+                <input type="number" class="form-control shadow-sm" name="maximum_numberof_spots" required>
+            </div>
+            <div class="col-12 d-flex gap-3 mt-3">
+                <button type="submit" class="btn btn-success px-4">Add Parking Lot</button>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary px-4">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Existing Parking Lots Table -->
+
+    <div class="table-responsive shadow p-3 rounded bg-white">
+        <h4 class="mb-3">Existing Parking Lots</h4>
+        <table class="table table-bordered align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Location</th>
+                    <th>Price</th>
+                    <th>Address</th>
+                    <th>Pin Code</th>
+                    <th>Max Spots</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lot in parking_lots %}
+                <tr>
+                    <td>{{ lot.id }}</td>
+                    <td>{{ lot.prime_location_name }}</td>
+                    <td>₹{{ lot.price }}</td>
+                    <td>{{ lot.address }}</td>
+                    <td>{{ lot.pin_code }}</td>
+                    <td>{{ lot.maximum_numberof_spots }}</td>
+                    <td class="d-flex justify-content-center gap-1 flex-wrap">
+                        <a href="{{ url_for('edit_parking_lot', lot_id=lot.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="{{ url_for('delete_parking_lot', lot_id=lot.id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                        <a href="{{ url_for('generate_spots', lot_id=lot.id) }}" class="btn btn-info btn-sm">Auto-Spots</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No parking lots added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

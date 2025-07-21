@@ -1,0 +1,28 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Parking Spot Details</h2>
+
+    <div class="card shadow-sm p-4">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Spot ID:</strong> {{ spot.id }}</li>
+            <li class="list-group-item"><strong>Lot ID:</strong> {{ spot.lot_id }}</li>
+            <li class="list-group-item"><strong>Price:</strong> ₹{{ spot.price }}</li>
+            <li class="list-group-item">
+                <strong>Status:</strong>
+                {% if spot.status.value == 'O' %}
+                    <span class="badge bg-success">Available</span>
+                {% else %}
+                    <span class="badge bg-danger">Occupied</span>
+                {% endif %}
+            </li>
+        </ul>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('view_parking_spots') }}" class="btn btn-secondary">Close</a>
+    </div>
+</div>
+
+{% endblock %}

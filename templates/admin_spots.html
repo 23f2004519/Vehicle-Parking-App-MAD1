@@ -1,0 +1,50 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>All Parking Spots</h2>
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Lot ID</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for spot in spots %}
+            <tr>
+                <td>{{ spot.id }}</td>
+                <td>{{ spot.lot_id }}</td>
+                <td>₹{{ spot.price }}</td>
+                <td>
+                    {% if spot.status.value == 'O' %}
+                        <span class="badge bg-success">Available</span>
+                    {% else %}
+                        <span class="badge bg-danger">Occupied</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('view_spot_info', spot_id=spot.id) }}" class="btn btn-info btn-sm">View</a>
+                    {% if spot.status.value == 'O' %}
+                        <form method="POST" action="{{ url_for('delete_spot', spot_id=spot.id) }}" style="display:inline-block;">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    {% else %}
+                        <button class="btn btn-secondary btn-sm" disabled>Delete</button>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">No spots available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-center">
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}
