@@ -136,7 +136,7 @@ def user_dashboard():
 @app.route('/user_summary')
 @login_required
 def user_summary():
-    history = Reservation.query.filter_by(user_id=current_user.id).all()
+    history = Reservation.query.filter_by(user_id=current_user.id).order_by(Reservation.parking_timestamp.desc()).all()
     return render_template('user_summary.html', user=current_user, history=history)
 
 @app.route('/admin/summary')
@@ -161,7 +161,7 @@ def edit_profile():
         current_user.city = request.form['city']
         current_user.state = request.form['state']
         db.session.commit()
-        flash("Profile updated.", "success")
+        print("Profile updated successfully")
         return redirect(url_for('user_dashboard'))
     
     return render_template('edit_profile.html', user=current_user)
@@ -213,7 +213,7 @@ def reserve_spot_form(lot_id):
         spot_id=spot.id,
         user_id=current_user.id,
         parking_cost=lot.price,
-        vehicle_number="XX-00-XX-00"  # Dummy vehicle number
+        vehicle_number="XX-00-XX00"  # Dummy vehicle number
     )
     spot.status = SpotStatus.UNAVAILABLE
     db.session.add(new_reservation)
@@ -228,7 +228,20 @@ def release_spot_form(spot_id):
     reservation = Reservation.query.filter_by(spot_id=spot_id, user_id=current_user.id).order_by(Reservation.parking_timestamp.desc()).first()
     if reservation and not reservation.leaving_timestamp:
         reservation.leaving_timestamp = datetime.utcnow()
+        # Calculate parking cost
+        duration_seconds = (reservation.leaving_timestamp - reservation.parking_timestamp).total_seconds()
+        duration_hours = duration_seconds / 3600
+
         spot = ParkingSpot.query.get(spot_id)
+        lot = ParkingLot.query.get(spot.lot_id)
+        price_per_hour = float(lot.price)
+        
+
+        total_cost = round(duration_hours * price_per_hour, 2)
+        reservation.parking_cost = total_cost
+
+        print(f"User {current_user.username} released spot {spot_id}, Cost: ₹{total_cost}")
+
         spot.status = SpotStatus.AVAILABLE
         db.session.commit()
         flash("Spot Released!", "success")

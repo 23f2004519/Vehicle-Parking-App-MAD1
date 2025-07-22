@@ -28,6 +28,54 @@
     </div>
 </div>
 
+<!-- Reservation Cost Table -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Reservation History & Cost</h5>
+    </div>
+    <div class="card-body">
+        {% if history %}
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Spot ID</th>
+                    <th>Vehicle No</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Parking Cost (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in history %}
+                <tr>
+                    <td>{{ res.spot_id }}</td>
+                    <td>{{ res.vehicle_number }}</td>
+                    <td>{{ res.parking_timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        {% if res.leaving_timestamp %}
+                            {{ res.leaving_timestamp.strftime('%Y-%m-%d %H:%M') }}
+                        {% else %}
+                            <span class="text-warning">Active</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if res.leaving_timestamp %}
+                            ₹{{ res.parking_cost }}
+                        {% else %}
+                            <span class="text-secondary">--</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No reservations made yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+
 <!-- Chart Placeholder -->
 <div class="card p-4">
     <h5>Parking Trend (Chart)</h5>
