@@ -1,4 +1,38 @@
 {% extends 'user_base.html' %}
 {% block content %}
-<h3>User Summary page coming soon...</h3>
+<h3>User Summary</h3>
+
+<!-- Stats Section -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-light">
+            <h5>Total Reservations</h5>
+            <p class="fs-4">{{ history|length }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-light">
+            <h5>Currently Parked</h5>
+            <p class="fs-4">
+                {{ history | selectattr('leaving_timestamp', '==', None) | list | length }}
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-light">
+            <h5>Completed Sessions</h5>
+            <p class="fs-4">
+                {{ history | selectattr('leaving_timestamp', '!=', None) | list | length }}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Chart Placeholder -->
+<div class="card p-4">
+    <h5>Parking Trend (Chart)</h5>
+    <div style="width:100%; height:300px; background-color:#eee; text-align:center; line-height:300px;">
+        [Chart Placeholder]
+    </div>
+</div>
 {% endblock %}

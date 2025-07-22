@@ -3,15 +3,18 @@ from flask_login import LoginManager, login_user, logout_user, login_required, c
 from dotenv import load_dotenv 
 from datetime import datetime
 from sqlalchemy import or_
-import os 
+import os
 
 from models import db, User, init_db, ParkingLot, ParkingSpot, SpotStatus, Reservation
 
 load_dotenv()
 
+basedir = os.path.abspath(os.path.dirname(__file__))
+db_path = os.path.join(basedir, 'instance', 'parking_app.db')
+
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///instance/parking_app.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 init_db(app)  
@@ -133,9 +136,22 @@ def user_dashboard():
 @app.route('/user_summary')
 @login_required
 def user_summary():
-    return render_template('user_summary.html', user=current_user)
- 
+    history = Reservation.query.filter_by(user_id=current_user.id).all()
+    return render_template('user_summary.html', user=current_user, history=history)
 
+@app.route('/admin/summary')
+def admin_summary():
+    reservations = Reservation.query.order_by(Reservation.parking_timestamp.desc()).all()
+
+    for r in reservations:
+        r.user_name = r.user.username
+        r.lot_id = r.spot.lot_id
+        if r.leaving_timestamp:
+            r.duration = r.leaving_timestamp - r.parking_timestamp
+        else:
+            r.duration = None
+
+    return render_template("admin_summary.html", reservations=reservations)
 
 @app.route('/edit_profile', methods=['GET', 'POST'])
 @login_required
@@ -155,6 +171,33 @@ def edit_profile():
 def search_parking():
     return redirect(url_for('user_dashboard', query=request.args.get('query')))
 
+@app.route('/book_spot/<int:lot_id>/<int:spot_id>', methods=['GET', 'POST'])
+@login_required
+def book_spot(lot_id, spot_id):
+    lot = ParkingLot.query.get_or_404(lot_id)
+    spot = ParkingSpot.query.get_or_404(spot_id)
+
+    if request.method == 'POST':
+        vehicle_number = request.form.get("vehicle_number")
+        if not vehicle_number:
+            flash("Please enter your vehicle number.", "warning")
+            return redirect(request.url)
+        
+        new_reservation = Reservation(
+            spot_id=spot.id,
+            user_id=current_user.id,
+            parking_cost=lot.price,
+            vehicle_number=vehicle_number
+        )
+        spot.status = SpotStatus.UNAVAILABLE
+        db.session.add(new_reservation)
+        db.session.commit()
+        flash("Spot Reserved!", "success")
+        return redirect(url_for('user_dashboard'))
+
+    return render_template("book_form.html", lot=lot, spot=spot, user=current_user)
+
+
 @app.route('/reserve_spot_form/<int:lot_id>')
 @login_required
 def reserve_spot_form(lot_id):
@@ -170,7 +213,7 @@ def reserve_spot_form(lot_id):
         spot_id=spot.id,
         user_id=current_user.id,
         parking_cost=lot.price,
-        vehicle_number="XX-00-XX-0000"  # Dummy vehicle number
+        vehicle_number="XX-00-XX-00"  # Dummy vehicle number
     )
     spot.status = SpotStatus.UNAVAILABLE
     db.session.add(new_reservation)
@@ -298,6 +341,23 @@ def delete_spot(spot_id):
 def view_registered_users():
     users = User.query.filter(User.role != 'admin').all()
     return render_template('admin_users.html', users=users)
+
+@app.route('/admin/search', methods=['GET'])
+@login_required
+def admin_search():
+    query = request.args.get('query', '').strip()
+
+    lots = []
+    if query:
+        lots = ParkingLot.query.filter(
+            or_(
+                ParkingLot.prime_location_name.ilike(f"%{query}%"),
+                ParkingLot.address.ilike(f"%{query}%"),
+                ParkingLot.pin_code.ilike(f"%{query}%")
+            )
+        ).all()
+    return render_template('admin_search.html', query=query, lots=lots)
+
 
 if __name__ == '__main__':
     app.run(debug=True)

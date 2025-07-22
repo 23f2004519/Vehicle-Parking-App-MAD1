@@ -1,0 +1,41 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+<h3 class="mb-4">All Parking Reservations</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Res. ID</th>
+            <th>User</th>
+            <th>Lot ID</th>
+            <th>Spot ID</th>
+            <th>Vehicle</th>
+            <th>Parking Time</th>
+            <th>Leaving Time</th>
+            <th>Duration</th>
+            <th>Cost</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reservations %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.user_name }}</td>
+            <td>{{ r.lot_id }}</td>
+            <td>{{ r.spot_id }}</td>
+            <td>{{ r.vehicle_number }}</td>
+            <td>{{ r.parking_timestamp }}</td>
+            <td>{{ r.leaving_timestamp if r.leaving_timestamp else "Active" }}</td>
+            <td>
+                {% if r.duration %}
+                    {{ r.duration }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>₹{{ r.parking_cost }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

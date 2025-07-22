@@ -81,7 +81,7 @@
                     </td>
                     <td>
                         {% if lot.available_spots > 0 %}
-                        <a href="{{ url_for('reserve_spot_form', lot_id=lot.id) }}" class="btn btn-primary btn-sm">Book</a>
+                        <a href="{{ url_for('book_spot', lot_id=lot.id, spot_id=lot.spots[0].id) }}" class="btn btn-sm btn-primary">Book</a>
                         {% else %}
                         <button class="btn btn-secondary btn-sm" disabled>Unavailable</button>
                         {% endif %}

@@ -12,9 +12,9 @@
         <div class="left">Welcome to Admin</div>
         <div class="center">
             <a href="{{ url_for('admin_dashboard') }}">Home</a> |
-            <a href="#">Users</a> |
-            <a href="#">Search</a> |
-            <a href="#">Summary</a> |
+            <a href="{{ url_for('view_registered_users') }}">Users</a> |
+            <a href="{{ url_for('admin_search') }}">Search</a> |
+            <a href="{{ url_for('admin_summary') }}">Summary</a> |
             <a href="{{ url_for('logout') }}">Logout</a>
         </div>
         <div class="right">
