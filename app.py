@@ -79,12 +79,12 @@ def login():
 
         if user and user.password == password:
             login_user(user)
-            # Role-based redirection
+
+            # Role-based_redirection
             if user.role == 'admin':
                 return redirect(url_for('admin_dashboard'))
             else:
-                return redirect(url_for('user_dashboard'))
-            
+                return redirect(url_for('user_dashboard'))   
         else:
             return render_template('login.html', error="Invalid credentials")
     
@@ -95,7 +95,7 @@ def login():
 def user_dashboard():
     query = request.args.get('query', '')
 
-    # Fetch user's reservation history
+    # Fetch user reservation history...
     history = (
         db.session.query(Reservation)
         .join(ParkingSpot)
@@ -105,18 +105,15 @@ def user_dashboard():
         .all()
     )
 
-    # Fetch available lots matching query (or all)
+    # Fetch available lots
     if query:
         lots = (
             db.session.query(ParkingLot)
-            .filter(
-                or_(
+            .filter(or_(
                     ParkingLot.prime_location_name.ilike(f"%{query}%"),
                     ParkingLot.address.ilike(f"%{query}%"),
                     ParkingLot.pin_code.ilike(f"%{query}%")
-                )
-            )
-            .all()
+                )).all()
         )
     else:
         lots = ParkingLot.query.all()
@@ -179,10 +176,7 @@ def book_spot(lot_id, spot_id):
 
     if request.method == 'POST':
         vehicle_number = request.form.get("vehicle_number")
-        if not vehicle_number:
-            flash("Please enter your vehicle number.", "warning")
-            return redirect(request.url)
-        
+    
         new_reservation = Reservation(
             spot_id=spot.id,
             user_id=current_user.id,
@@ -202,7 +196,7 @@ def book_spot(lot_id, spot_id):
 @login_required
 def reserve_spot_form(lot_id):
     lot = ParkingLot.query.get_or_404(lot_id)
-    # Find first available spot
+    # available spot
     spot = ParkingSpot.query.filter_by(lot_id=lot.id, status=SpotStatus.AVAILABLE).first()
     if not spot:
         flash("No available spot in this lot!", "warning")
@@ -228,7 +222,7 @@ def release_spot_form(spot_id):
     reservation = Reservation.query.filter_by(spot_id=spot_id, user_id=current_user.id).order_by(Reservation.parking_timestamp.desc()).first()
     if reservation and not reservation.leaving_timestamp:
         reservation.leaving_timestamp = datetime.utcnow()
-        # Calculate parking cost
+        # Calculate parking cost...
         duration_seconds = (reservation.leaving_timestamp - reservation.parking_timestamp).total_seconds()
         duration_hours = duration_seconds / 3600
 
@@ -310,7 +304,7 @@ def delete_parking_lot(lot_id):
 @app.route('/admin/lots/generate/<int:lot_id>', methods=['GET'])
 def generate_spots(lot_id):
     lot = ParkingLot.query.get_or_404(lot_id)
-    # Check existing spots
+    # Check existing spots count query for this lot
     existing_spots = ParkingSpot.query.filter_by(lot_id=lot.id).count()
 
     if existing_spots >= lot.maximum_numberof_spots:

@@ -1,7 +1,8 @@
 {% extends 'user_base.html' %}
 {% block content %}
 
-<!-- Recent Parking History -->
+<!-- Recent_Parking_History -->
+
 <div class="card mb-5 shadow-sm">
     <div class="card-header bg-primary text-white">
         <h4 class="mb-0"></h4>Recent Parking History</h4>
@@ -42,17 +43,19 @@
     </div>
 </div>
 
-<!-- Search Parking -->
+<!-- Search Parking Area -->
+
 <div class="mb-4">
     <form method="GET" action="{{ url_for('search_parking') }}">
         <div class="input-group">
             <input type="text" name="query" class="form-control" placeholder=" Search by Location or Pin Code" value="{{ query or '' }}" required>
-            <button type="submit" class="btn btn-outline-primary">Search</button>
+          <button type="submit" class="btn btn-outline-primary">Search</button>
         </div>
     </form>
 </div>
 
 <!-- Available Parking Lots -->
+
 <div class="card shadow-sm">
     <div class="card-header bg-primary text-white">
         <h4 class="mb-0"> Parking Lots @ {{ query if query else 'your location' }}</h4>
@@ -65,7 +68,7 @@
                     <th>Address</th>
                     <th>Availability</th>
                     <th>Action</th>
-                </tr>
+            </tr>
             </thead>
             <tbody>
                 {% for lot in lots %}

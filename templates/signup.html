@@ -7,16 +7,23 @@
 
     <style>
         body {
-            background-color: #f4f4f4;
+            background: linear-gradient(to right, #a1c4fd, #c2e9fb);
             font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
+        .s
+
         .register-container {
-            background-color: #fff;
+            background-color: rgba(195, 187, 187, 0.95);
             padding: 35px 40px;
             border-radius: 14px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            margin-top: 800px;
         } 
 
         h2 {
@@ -60,9 +67,9 @@
 
         img.signup-img {
             max-width: 100%;
-            height: auto;
-            border-radius: 14px;
-            margin-bottom: 20px;
+            height: 480px;
+            border-radius: 12px;
+            margin-bottom: 5px;
         }
 
         @media (max-width: 768px) {
@@ -74,14 +81,14 @@
 </head>
 <body>
 
-<div class="container">
+<div class="signup">
     <div class="row justify-content-center align-items-center">
-        <!-- Left Image -->
+        
         <div class="col-md-5">
             <img src="{{ url_for('static', filename='img/image.png') }}" alt="Signup Illustration" class="signup-img">
         </div>
 
-        <!-- Right Form -->
+        
         <div class="col-md-7">
             <div class="register-container">
                 <h2>User Registration</h2>
@@ -133,6 +140,11 @@
                                 <option value="Delhi">Delhi</option>
                                 <option value="Bihar">Bihar</option>
                                 <option value="Rajasthan">Rajasthan</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Punjab">Punjab</option>
                             </select>
                         </div>
                         <div class="col-md-6">
@@ -151,14 +163,19 @@
 </div>
 
 
-<!-- Script -->
+
 <script>
     const cityMap = {
-        "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi"],
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Meerut", "Allahabad"],
         "Maharashtra": ["Mumbai", "Pune", "Nagpur"],
         "Delhi": ["New Delhi", "Gurgaon", "Noida"],
         "Bihar": ["Patna", "Gaya", "Muzaffarpur"],
-        "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur"]
+        "Rajasthan":["Jaipur", "Jodhpur", "Udaipur"],
+        "Gujarat": ["Ahmedabad", "Surat", "Vadodara"],
+        "Karnataka": ["Bengaluru", "Mysore", "Hubli"],
+        "Tamil Nadu": ["Chennai", "Madurai", "Coimbatore"],
+        "Kerala":["Thiruvananthapuram", "Kochi", "Kozhikode"],
+        "Punjab": ["Chandigarh", "Ludhiana", "Amritsar"],
     };
 
     function loadCities() {

@@ -1,5 +1,6 @@
 {% extends 'user_base.html' %}
 {% block content %}
+
 <h3>Edit Profile</h3>
 <form method="POST">
     <div class="mb-3">
@@ -7,7 +8,7 @@
         <input type="text" name="address" value="{{ user.address }}" class="form-control">
     </div>
     <div class="mb-3">
-        <label>City</label>
+         <label>City</label>
         <input type="text" name="city" value="{{ user.city }}" class="form-control">
     </div>
     <div class="mb-3">
@@ -16,4 +17,5 @@
     </div>
     <button type="submit" class="btn btn-primary">Update</button>
 </form>
+
 {% endblock %}
