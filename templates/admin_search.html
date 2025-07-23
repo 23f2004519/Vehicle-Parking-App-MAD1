@@ -2,7 +2,7 @@
 {% block content %}
 <div class="container mt-4">
     <h4 class="mb-3">Search Parking Lots</h4>
-    <form method="GET" action="{{ url_for('admin_search') }}" class="mb-4">
+    <form method="GET" action="{{ url_for('admin_bp.admin_search') }}" class="mb-4">
         <div class="input-group">
             <input type="text" name="query" class="form-control" placeholder="Search by name, address, pin" required>
             <button class="btn btn-primary" type="submit">Search</button>

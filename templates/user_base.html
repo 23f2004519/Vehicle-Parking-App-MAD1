@@ -11,10 +11,10 @@
     <nav class="navbar navbar-dark bg-dark px-3">
         <span class="navbar-brand">Welcome, {{ user.username }}</span>
         <div>
-            <a href="{{ url_for('user_dashboard') }}" class="text-white me-3 text-decoration-none">Home</a>
-            <a href="{{ url_for('user_summary') }}" class="text-white me-3 text-decoration-none">Summary</a>
-            <a href="{{ url_for('logout') }}" class="text-white me-3 text-decoration-none">Logout</a>
-            <a href="{{ url_for('edit_profile') }}" class="text-white text-decoration-none">Edit Profile</a>
+            <a href="{{ url_for('user_bp.user_dashboard') }}" class="text-white me-3 text-decoration-none">Home</a>
+            <a href="{{ url_for('user_bp.user_summary') }}" class="text-white me-3 text-decoration-none">Summary</a>
+            <a href="{{ url_for('user_bp.logout') }}" class="text-white me-3 text-decoration-none">Logout</a>
+            <a href="{{ url_for('user_bp.edit_profile') }}" class="text-white text-decoration-none">Edit Profile</a>
         </div>
     </nav>
 

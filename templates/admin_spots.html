@@ -26,9 +26,9 @@
                     {% endif %}
                 </td>
                 <td>
-                    <a href="{{ url_for('view_spot_info', spot_id=spot.id) }}" class="btn btn-info btn-sm">View</a>
+                    <a href="{{ url_for('admin_bp.view_spot_info', spot_id=spot.id) }}" class="btn btn-info btn-sm">View</a>
                     {% if spot.status.value == 'O' %}
-                        <form method="POST" action="{{ url_for('delete_spot', spot_id=spot.id) }}" style="display:inline-block;">
+                        <form method="POST" action="{{ url_for('admin_bp.delete_spot', spot_id=spot.id) }}" style="display:inline-block;">
                             <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                         </form>
                     {% else %}
@@ -44,7 +44,7 @@
         </tbody>
     </table>
     <div class="d-flex justify-content-center">
-    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">Back</a>
+    <a href="{{ url_for('admin_bp.admin_dashboard') }}" class="btn btn-outline-secondary">Back</a>
     </div>
 </div>
 {% endblock %}

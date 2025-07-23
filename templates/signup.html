@@ -95,7 +95,7 @@
                 {% if error %}
                 <div class="alert alert-danger">{{ error }}</div>
                 {% endif %}
-                <form action="/signup" method="POST" onsubmit="return validatePasswords()">
+                 <form action="{{ url_for('user_bp.signup') }}" method="POST" onsubmit="return validatePasswords()">
                     <div class="row">
                         <div class="col-md-6">
                             <label>First Name</label>
@@ -105,7 +105,7 @@
                             <label>Last Name</label>
                             <input type="text" name="last_name" class="form-control" required>
                         </div>
-                    </div>
+                </div>
 
                     <div class="row">
                         <div class="col-md-6">
@@ -131,7 +131,7 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6">
+                    <div class="col-md-6">
                             <label>State</label>
                             <select name="state" id="state" class="form-control" onchange="loadCities()" required>
                                 <option value="">Select State</option>
@@ -148,7 +148,7 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label>City</label>
+                        <label>City</label>
                             <select name="city" id="city" class="form-control" required>
                                 <option value="">Select City</option>
                             </select>
@@ -157,7 +157,7 @@
 
                     <button type="submit" class="btn btn-submit mt-3">Submit</button>
                 </form>
-            </div>
+        </div>
         </div>
     </div>
 </div>

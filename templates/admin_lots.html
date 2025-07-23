@@ -8,8 +8,8 @@
         <h3 class="text-primary mb-4">
             Add New Parking Lot
         </h3>
-        <form method="POST" action="{{ url_for('add_parking_lot') }}" class="row g-3">
-            <div class="col-md-6">
+        <form method="POST" action="{{ url_for('admin_bp.add_parking_lot') }}" class="row g-3">
+                <div class="col-md-6">
                 <label class="form-label">Prime Location Name</label>
                 <input type="text" class="form-control shadow-sm" name="prime_location_name" required>
             </div>
@@ -31,7 +31,7 @@
             </div>
             <div class="col-12 d-flex gap-3 mt-3">
                 <button type="submit" class="btn btn-success px-4">Add Parking Lot</button>
-                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary px-4">Cancel</a>
+                <a href="{{ url_for('admin_bp.admin_dashboard') }}" class="btn btn-outline-secondary px-4">Cancel</a>
             </div>
         </form>
     </div>
@@ -62,11 +62,11 @@
                     <td>{{ lot.pin_code }}</td>
                     <td>{{ lot.maximum_numberof_spots }}</td>
                     <td class="d-flex justify-content-center gap-1 flex-wrap">
-                        <a href="{{ url_for('edit_parking_lot', lot_id=lot.id) }}" class="btn btn-warning btn-sm">Edit</a>
-                        <form action="{{ url_for('delete_parking_lot', lot_id=lot.id) }}" method="POST" style="display:inline;">
+                        <a href="{{ url_for('admin_bp.edit_parking_lot', lot_id=lot.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="{{ url_for('admin_bp.delete_parking_lot', lot_id=lot.id) }}" method="POST" style="display:inline;">
                             <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                         </form>
-                        <a href="{{ url_for('generate_spots', lot_id=lot.id) }}" class="btn btn-info btn-sm">Auto-Spots</a>
+                        <a href="{{ url_for('admin_bp.generate_spots', lot_id=lot.id) }}" class="btn btn-info btn-sm">Auto-Spots</a>
                     </td>
                 </tr>
                 {% else %}

@@ -27,7 +27,7 @@
                     <td>{{ record.parking_timestamp.strftime("%d-%m-%Y %H:%M") }}</td>
                     <td>
                         {% if not record.leaving_timestamp %}
-                            <a href="{{ url_for('release_spot_form', spot_id=record.spot_id) }}" class="btn btn-danger btn-sm">Release</a>
+                            <a href="{{ url_for('user_bp.release_spot_form', spot_id=record.spot_id) }}" class="btn btn-danger btn-sm">Release</a>
                         {% else %}
                             <span class="badge bg-success">Parked Out</span>
                         {% endif %}
@@ -46,7 +46,7 @@
 <!-- Search Parking Area -->
 
 <div class="mb-4">
-    <form method="GET" action="{{ url_for('search_parking') }}">
+    <form method="GET" action="{{ url_for('user_bp.search_parking') }}">
         <div class="input-group">
             <input type="text" name="query" class="form-control" placeholder=" Search by Location or Pin Code" value="{{ query or '' }}" required>
           <button type="submit" class="btn btn-outline-primary">Search</button>
@@ -63,7 +63,7 @@
     <div class="card-body p-4">
         <table class="table table-striped table-bordered align-middle">
             <thead class="table-light">
-                <tr>
+        <tr>
                     <th>ID</th>
                     <th>Address</th>
                     <th>Availability</th>
@@ -82,9 +82,9 @@
                             <span class="badge bg-danger">Full</span>
                         {% endif %}
                     </td>
-                    <td>
+             <td>
                         {% if lot.available_spots > 0 %}
-                        <a href="{{ url_for('book_spot', lot_id=lot.id, spot_id=lot.spots[0].id) }}" class="btn btn-sm btn-primary">Book</a>
+                        <a href="{{ url_for('user_bp.book_spot', lot_id=lot.id, spot_id=lot.spots[0].id) }}" class="btn btn-sm btn-primary">Book</a>
                         {% else %}
                         <button class="btn btn-secondary btn-sm" disabled>Unavailable</button>
                         {% endif %}
@@ -95,8 +95,8 @@
                     <td colspan="4" class="text-center text-muted">No lots found.</td>
                 </tr>
                 {% endfor %}
-            </tbody>
-        </table>
+    </tbody>
+    </table>
     </div>
 </div>
 
